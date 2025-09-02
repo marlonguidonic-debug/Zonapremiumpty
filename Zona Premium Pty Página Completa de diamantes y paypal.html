@@ -1,0 +1,206 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zona Premium PTY</title>
+  <style>
+    :root{
+      --bg-1:#0f172a; --bg-2:#111827; --card:#1f2937;
+      --accent:#facc15; --accent-2:#f59e0b;
+      --success-1:#22c55e; --success-2:#16a34a;
+      --text:#ffffff;
+    }
+    body{
+      margin:0;
+      font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    }
+    header{
+      background:#1e293b;
+      padding:18px 16px;
+      text-align:center;
+      font-weight:800;
+      color:var(--accent);
+      box-shadow:0 2px 10px rgba(0,0,0,.5);
+    }
+    .container{max-width:900px;margin:24px auto;padding:0 16px}
+    .card{
+      background:var(--card);
+      border-radius:18px;
+      padding:20px;
+      margin-bottom:18px;
+      box-shadow:0 8px 18px rgba(0,0,0,.35);
+    }
+    .card h2{margin:0 0 14px;font-size:1.1rem;color:var(--accent);}
+    .input{
+      width:100%;background:var(--bg-2);color:var(--text);
+      border:none;outline:none;padding:14px 16px;border-radius:14px;
+      font-size:1rem;
+    }
+    .packages{
+      display:grid;gap:14px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    }
+    .package{
+      background:var(--bg-2);
+      border-radius:18px;
+      padding:18px;
+      text-align:center;
+      box-shadow:0 4px 10px rgba(0,0,0,.35);
+      border:3px solid transparent;
+      cursor:pointer;
+      transition:transform .18s, border-color .18s, box-shadow .18s, background .18s;
+    }
+    .package:hover{transform:translateY(-3px)}
+    .package.active{
+      border-color:var(--accent);
+      background:rgba(250,204,21,0.15);
+      box-shadow:0 8px 18px rgba(250,204,21,.35);
+    }
+    .pkg-amount{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+    .pkg-price{opacity:.9}
+    .btn{
+      display:inline-block;padding:12px 20px;border-radius:28px;
+      font-weight:800;cursor:pointer;text-decoration:none;
+      transition:.15s;white-space:nowrap;
+    }
+    .btn-gold{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#111;
+    }
+    .btn-gold:hover{filter:brightness(1.05)}
+    .btn-disabled{opacity:.55;pointer-events:none;}
+    .whatsapp{
+      display:block;text-align:center;font-weight:800;
+      background:linear-gradient(90deg,var(--success-1),var(--success-2));
+      color:#fff;padding:14px 18px;border-radius:28px;text-decoration:none;
+      box-shadow:0 6px 14px rgba(0,0,0,.45);
+    }
+    .note{opacity:.8;font-size:.95rem}
+    .summary{display:flex;flex-direction:column;gap:12px;}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(250,204,21,.1);
+      border:1.5px dashed rgba(250,204,21,.5);
+      color:var(--accent);padding:10px 14px;border-radius:999px;
+      width:fit-content;font-weight:700;
+    }
+  </style>
+</head>
+<body>
+
+<header>Zona Premium PTY</header>
+
+<div class="container">
+
+  <!-- 1) ID -->
+  <div class="card">
+    <h2>1. Ingresa tu ID de jugador</h2>
+    <input id="playerId" class="input" type="text" placeholder="Introduce tu ID de Free Fire"/>
+  </div>
+
+  <!-- 2) Paquetes -->
+  <div class="card">
+    <h2>2. Selecciona tu recarga</h2>
+    <div class="packages" id="packages">
+
+      <div class="package" data-amount="110" data-price="0.98" data-paypal="https://www.paypal.com/ncp/payment/TFYKSUBH4SFP8">
+        <div class="pkg-amount">💎 100 Diamantes</div><div class="pkg-price">$0.98</div>
+      </div>
+
+      <div class="package" data-amount="220" data-price="1.90" data-paypal="https://www.paypal.com/ncp/payment/FAF32PJKCFPFS">
+        <div class="pkg-amount">💎 220 Diamantes</div><div class="pkg-price">$1.90</div>
+      </div>
+
+      <div class="package" data-amount="341" data-price="2.95" data-paypal="https://www.paypal.com/ncp/payment/7UGAFQ3CGLY7N">
+        <div class="pkg-amount">💎 341 Diamantes</div><div class="pkg-price">$2.95</div>
+      </div>
+
+      <div class="package" data-amount="451" data-price="3.90" data-paypal="https://www.paypal.com/ncp/payment/SXRF7DZM9VA9L">
+        <div class="pkg-amount">💎 451 Diamantes</div><div class="pkg-price">$3.90</div>
+      </div>
+
+      <div class="package" data-amount="572" data-price="4.85" data-paypal="https://www.paypal.com/ncp/payment/A6QU7QXFHTD7N">
+        <div class="pkg-amount">💎 572 Diamantes</div><div class="pkg-price">$4.85</div>
+      </div>
+
+      <div class="package" data-amount="913" data-price="8.30" data-paypal="https://www.paypal.com/ncp/payment/W3YZJ3NFYE66S">
+        <div class="pkg-amount">💎 913 Diamantes</div><div class="pkg-price">$8.30</div>
+      </div>
+
+      <div class="package" data-amount="1023" data-price="9.50" data-paypal="https://www.paypal.com/ncp/payment/82XQP22ZLZALQ">
+        <div class="pkg-amount">💎 1,023 Diamantes</div><div class="pkg-price">$9.50</div>
+      </div>
+
+      <div class="package" data-amount="1529" data-price="12.90" data-paypal="https://www.paypal.com/ncp/payment/GGLHAVXYSMSTJ">
+        <div class="pkg-amount">💎 1,529 Diamantes</div><div class="pkg-price">$12.90</div>
+      </div>
+
+      <div class="package" data-amount="2398" data-price="20.25" data-paypal="https://www.paypal.com/ncp/payment/NWGFJFR5NPKD6">
+        <div class="pkg-amount">💎 2,398 Diamantes</div><div class="pkg-price">$20.25</div>
+      </div>
+
+      <div class="package" data-amount="3586" data-price="29.30" data-paypal="https://www.paypal.com/ncp/payment/JJL5WXJLZQ4J6">
+        <div class="pkg-amount">💎 3,586 Diamantes</div><div class="pkg-price">$29.30</div>
+      </div>
+
+      <div class="package" data-amount="6160" data-price="49.75" data-paypal="https://www.paypal.com/ncp/payment/CWDWV9HFEC6ZA">
+        <div class="pkg-amount">💎 6,160 Diamantes</div><div class="pkg-price">$49.75</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3) Resumen -->
+  <div class="card">
+    <h2>3. Resumen y pago</h2>
+    <div class="summary">
+      <div id="summaryPill" class="pill">Selecciona un paquete</div>
+      <a id="payBtn" class="btn btn-gold btn-disabled" href="#" target="_blank" rel="noopener">
+        Pagar con PayPal
+      </a>
+      <div class="note">El botón se activa y ajusta el monto automáticamente según el paquete seleccionado.</div>
+    </div>
+  </div>
+
+  <!-- 4) Otros métodos -->
+  <div class="card">
+    <h2>4. Otros métodos de pago</h2>
+    <p>Si quieres pagar por <b>Yappi o PuntoPago</b>, <b>contacta al soporte</b>:</p>
+    <a class="whatsapp" href="https://wa.me/message/DYS7JPFUBD52L1" target="_blank" rel="noopener">
+      💬 Contacta al soporte
+    </a>
+  </div>
+
+</div>
+
+<script>
+  (function(){
+    const packages = document.querySelectorAll('.package');
+    const pill = document.getElementById('summaryPill');
+    const payBtn = document.getElementById('payBtn');
+
+    function selectPackage(el){
+      packages.forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      const amount = el.dataset.amount;
+      const price = el.dataset.price;
+      const paypal = el.dataset.paypal;
+      pill.textContent = `Paquete seleccionado: 💎 ${amount} -- $${price}`;
+      payBtn.href = paypal;
+      payBtn.classList.remove('btn-disabled');
+    }
+
+    packages.forEach(el => {
+      el.addEventListener('click', () => selectPackage(el));
+    });
+
+    // Preseleccionar el primer paquete
+    if (packages[0]) selectPackage(packages[0]);
+  })();
+</script>
+
+</body>
+</html>
